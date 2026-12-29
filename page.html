@@ -1,0 +1,15 @@
+<!doctype html><html><body><h1>status</h1><pre id="out">pending</pre>
+<script>
+(async()=>{
+ const out=document.getElementById('out'); let res=[];
+ async function call(name,url,opts){
+   try{ const r=await fetch(url,opts); const tx=await r.text(); res.push(name+' STATUS '+r.status+' :: '+tx.slice(0,2000)); }
+   catch(e){ res.push(name+' ERR '+e.toString()); }
+ }
+ await call('GET_stats','https://api.domora.com/api/v1/domains/stats',{});
+ await call('GET_loginmsg','https://api.domora.com/api/v1/users/auth/login-message?address=0x1111111111111111111111111111111111111111',{});
+ await call('POST_refresh','https://api.domora.com/api/v1/users/auth/refresh',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refreshToken:'x'})});
+ await call('OPT_admin','https://api.domora.com/api/v1/admin/domains?limit=1',{headers:{'Authorization':'Bearer abc'}});
+ out.textContent = res.join('\n'); out.id='done';
+})();
+</script></body></html>
